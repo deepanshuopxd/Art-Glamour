@@ -1,0 +1,28 @@
+# Dependencies & OS artifacts
+**/node_modules
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Build outputs (rebuilt cleanly inside container stages)
+apps/*/.next
+apps/*/dist
+apps/*/dist-test
+apps/*/out
+*.tsbuildinfo
+coverage
+.turbo
+
+# Secrets & local overrides (NEVER bundle into images)
+.env
+.env.*
+!.env.example
+supabase/.temp
+supabase/functions/.env
+
+# Raw design source & documentation (not required in runtime containers)
+Assests/
+docs/
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep

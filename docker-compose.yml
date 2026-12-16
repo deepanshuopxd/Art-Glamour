@@ -1,0 +1,85 @@
+name: art-glamour
+
+services:
+  # Optional isolated PostgreSQL 18 container for offline/local-db testing:
+  # Run: docker compose --profile local-db up --build
+  postgres:
+    image: postgres:18-alpine
+    profiles: ["local-db"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${LOCAL_PG_USER:-artglamour}
+      POSTGRES_PASSWORD: ${LOCAL_PG_PASSWORD:-change_me_local_pg_password}
+      POSTGRES_DB: ${LOCAL_PG_DB:-art_glamour}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - art_glamour_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-artglamour} -d $${POSTGRES_DB:-art_glamour}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - art_glamour_net
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+    ports:
+      - "4000:4000"
+    volumes:
+      - art_glamour_uploads:/app/apps/api/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    networks:
+      - art_glamour_net
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-REPLACE_WITH_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-https://CHANGE_ME_PROJECT_REF.supabase.co}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-REPLACE_WITH_SUPABASE_PUBLISHABLE_KEY}
+        API_URL: http://api:4000
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      API_URL: http://api:4000
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    networks:
+      - art_glamour_net
+
+volumes:
+  art_glamour_pgdata:
+  art_glamour_uploads:
+
+networks:
+  art_glamour_net:
+    driver: bridge

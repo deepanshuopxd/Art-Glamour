@@ -1,0 +1,72 @@
+:root {
+  /* Typography */
+  --font-display: 'Cormorant Garamond';
+  --font-sans: 'Plus Jakarta Sans';
+  --font-mono: 'JetBrains Mono';
+
+  /* Light Resin Palette — Orange, White & Cream */
+  --bg-canvas: #fffdf9;
+  --bg-cream: #faf3e8;
+  --bg-cream-deep: #f2e3cd;
+  --surface-card: #ffffff;
+
+  /* Brand Amber-Orange & Champagne Gold */
+  --accent-orange: #bf5012;
+  --accent-orange-text: #bf5012;
+  --accent-orange-bright: #e0742b;
+  --accent-orange-hover: #9f400c;
+  --accent-apricot: #fceadf;
+  --accent-gold: #c89b3c;
+  --accent-gold-soft: #f7eed6;
+
+  /* Espresso Typography & Warm Borders */
+  --ink-primary: #241c16;
+  --ink-secondary: #5c4d42;
+  --ink-muted: #7d6d60;
+  --border-warm: #e8d8c3;
+
+  /* Semantic Status Colors */
+  --status-success: #216e43;
+  --status-success-bg: #e7f5ed;
+  --status-warning: #9e5808;
+  --status-warning-bg: #fdf1dc;
+  --status-danger: #a82e23;
+  --status-danger-bg: #fceae8;
+
+  /* Atmospheric Resin Glows */
+  --resin-glow-1: rgba(224, 116, 43, 0.14);
+  --resin-glow-2: rgba(200, 155, 60, 0.14);
+  --resin-shadow: rgba(36, 28, 22, 0.09);
+}
+
+html.dark {
+  /* Dark Resin Gallery Palette — Deep Velvet Onyx, Cream Silk & Radiant Amber-Gold */
+  --bg-canvas: #0b0a0d;
+  --bg-cream: #131116;
+  --bg-cream-deep: #1d1922;
+  --surface-card: #17141b;
+
+  --accent-orange: #cf5915;
+  --accent-orange-text: #ff9852;
+  --accent-orange-bright: #ff8c42;
+  --accent-orange-hover: #b3480d;
+  --accent-apricot: #261812;
+  --accent-gold: #e7c16b;
+  --accent-gold-soft: #241e14;
+
+  --ink-primary: #faf6ef;
+  --ink-secondary: #cdc2b6;
+  --ink-muted: #988d82;
+  --border-warm: #2d2733;
+
+  --status-success: #59d68e;
+  --status-success-bg: #11261a;
+  --status-warning: #f5b95b;
+  --status-warning-bg: #261b0b;
+  --status-danger: #f57a70;
+  --status-danger-bg: #2b1312;
+
+  --resin-glow-1: rgba(255, 140, 66, 0.16);
+  --resin-glow-2: rgba(231, 193, 107, 0.12);
+  --resin-shadow: rgba(0, 0, 0, 0.65);
+}

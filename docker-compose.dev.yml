@@ -1,0 +1,26 @@
+# Optional local containerized development override (with source bind-mounts + local Postgres):
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile local-db up
+services:
+  api:
+    build:
+      target: deps
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: ${LOCAL_CONTAINER_DATABASE_URL:-postgresql://artglamour:change_me_local_pg_password@postgres:5432/art_glamour}
+      DIRECT_URL: ${LOCAL_CONTAINER_DIRECT_URL:-postgresql://artglamour:change_me_local_pg_password@postgres:5432/art_glamour}
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/prisma:/app/apps/api/prisma
+      - art_glamour_uploads:/app/apps/api/uploads
+    command: ["npm", "run", "dev", "--workspace=@art-glamour/api"]
+
+  web:
+    build:
+      target: deps
+    environment:
+      NODE_ENV: development
+      API_URL: http://api:4000
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./packages/shared/src:/app/packages/shared/src
+    command: ["npm", "run", "dev", "--workspace=@art-glamour/web"]
